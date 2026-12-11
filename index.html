@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <!-- (Buñay) Configuración del viewport -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Café Andino: cafetería de especialidad. Ejemplo de diseño adaptable a móviles.">
+  <meta name="theme-color" content="#6b3e1f">
+  <title>Café Andino · Diseño adaptable</title>
+  <!-- (Aguirre) Precarga de la imagen de portada y recursos sin bloqueo -->
+  <link rel="preload" as="image" href="img/foto-960.webp" type="image/webp">
+  <link rel="stylesheet" href="estilos.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <header class="cabecera">
+    <div class="contenedor">
+      <a class="logo" href="#">☕ Café Andino</a>
+      <button class="btn-menu" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú">☰</button>
+      <nav aria-label="Principal">
+        <ul class="menu" id="menu">
+          <li><a href="#productos">Menú</a></li>
+          <li><a href="#nosotros">Nosotros</a></li>
+          <li><a href="#reservas">Reservas</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <section class="portada" aria-label="Presentación">
+      <!-- (Ayala) picture: recorte cuadrado en móvil, panorámico en pantallas grandes -->
+      <picture>
+        <source media="(max-width: 600px)" type="image/webp" srcset="img/foto-cuadrada.webp">
+        <source media="(max-width: 600px)" srcset="img/foto-cuadrada.jpg">
+        <source type="image/webp" srcset="img/foto-960.webp 960w, img/foto-1600.webp 1600w" sizes="100vw">
+        <img src="img/foto-960.jpg" srcset="img/foto-960.jpg 960w, img/foto-1600.jpg 1600w" sizes="100vw"
+             alt="" width="1600" height="900" fetchpriority="high">
+      </picture>
+      <div class="contenedor texto">
+        <h1>Café de altura, servido a tu medida</h1>
+        <p>Granos de la sierra ecuatoriana tostados cada semana en nuestro local.</p>
+        <a class="boton" href="#reservas">Reservar mesa</a>
+      </div>
+    </section>
+
+    <section id="productos">
+      <div class="contenedor">
+        <h2>Nuestro menú</h2>
+        <!-- (Calle) Grid auto-fit: 1, 2, 3 o 4 columnas según el espacio -->
+        <div class="tarjetas">
+          <article class="tarjeta">
+            <img src="img/foto-480.webp" alt="Taza de espresso" width="480" height="270" loading="lazy" decoding="async">
+            <div class="cuerpo"><h3>Espresso</h3><p>Corto, intenso y con crema dorada.</p><span class="precio">$1,50</span></div>
+          </article>
+          <article class="tarjeta">
+            <img src="img/foto-480.webp" alt="Taza de capuchino" width="480" height="270" loading="lazy" decoding="async">
+            <div class="cuerpo"><h3>Capuchino</h3><p>Espresso con leche espumada y un toque de canela.</p><span class="precio">$2,25</span></div>
+          </article>
+          <article class="tarjeta">
+            <img src="img/foto-480.webp" alt="Taza de mocaccino" width="480" height="270" loading="lazy" decoding="async">
+            <div class="cuerpo"><h3>Mocaccino</h3><p>Café, chocolate amargo de la costa y leche.</p><span class="precio">$2,75</span></div>
+          </article>
+          <article class="tarjeta">
+            <img src="img/foto-480.webp" alt="Taza de té de hierbas" width="480" height="270" loading="lazy" decoding="async">
+            <div class="cuerpo"><h3>Aromática</h3><p>Cedrón, menta y hierbaluisa de la huerta.</p><span class="precio">$1,25</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="nosotros">
+      <div class="contenedor nosotros">
+        <div>
+          <h2>Nosotros</h2>
+          <p>Somos una cafetería de barrio que trabaja directamente con productores de
+             Loja y Zamora. Cada taza se prepara al momento y con agua filtrada.</p>
+        </div>
+        <img src="img/foto-960.webp" alt="Barra de la cafetería con una taza de café" width="960" height="540" loading="lazy" decoding="async">
+      </div>
+    </section>
+
+    <section id="reservas">
+      <div class="contenedor">
+        <h2>Reserva tu mesa</h2>
+        <!-- (Cabezas) Formulario de una columna en móvil y dos en tableta -->
+        <form class="formulario">
+          <div class="campo"><label for="nombre">Nombre</label>
+            <input id="nombre" name="nombre" autocomplete="name" required></div>
+          <div class="campo"><label for="tel">Teléfono</label>
+            <input id="tel" name="tel" type="tel" inputmode="tel" autocomplete="tel"></div>
+          <div class="campo"><label for="fecha">Fecha</label>
+            <input id="fecha" name="fecha" type="date"></div>
+          <div class="campo"><label for="personas">Personas</label>
+            <select id="personas" name="personas"><option>1</option><option>2</option><option>3</option><option>4 o más</option></select></div>
+          <div class="campo completo"><label for="nota">Comentario</label>
+            <textarea id="nota" name="nota" rows="3"></textarea></div>
+          <button class="boton completo" type="submit">Confirmar reserva</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor">
+      <p>© 2026 Café Andino · Sangolquí, Ecuador</p>
+      <p><a href="#">Política de privacidad</a> · <a href="#">Contacto</a></p>
+    </div>
+  </footer>
+</body>
+</html>
