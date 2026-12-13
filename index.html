@@ -125,11 +125,14 @@
         <p class="aviso">Los campos con <span class="obligatorio" aria-hidden="true">*</span> son obligatorios.</p>
         <form class="formulario">
           <div class="campo"><label for="nombre">Nombre <span class="obligatorio" aria-hidden="true">*</span></label>
-            <input id="nombre" name="nombre" type="text" autocomplete="name" required></div>
+            <input id="nombre" name="nombre" type="text" autocomplete="name" required>
+            <p class="error">Escribe tu nombre.</p></div>
           <div class="campo"><label for="tel">Teléfono <span class="obligatorio" aria-hidden="true">*</span></label>
-            <input id="tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" required></div>
+            <input id="tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" required pattern="[0-9+ ]{7,15}">
+            <p class="error">Escribe un teléfono de 7 a 15 números.</p></div>
           <div class="campo"><label for="fecha">Fecha <span class="obligatorio" aria-hidden="true">*</span></label>
-            <input id="fecha" name="fecha" type="date" required></div>
+            <input id="fecha" name="fecha" type="date" required>
+            <p class="error">Elige la fecha de tu reserva.</p></div>
           <div class="campo"><label for="personas">Personas</label>
             <select id="personas" name="personas"><option>1</option><option>2</option><option>3</option><option>4 o más</option></select></div>
           <div class="campo completo"><label for="nota">Comentario</label>

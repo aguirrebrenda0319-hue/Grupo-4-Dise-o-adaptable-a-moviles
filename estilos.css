@@ -7,7 +7,7 @@
 :root {
   --fondo: #fdf6ec; --texto: #2b1d12; --suave: #5a4636;
   --acento: #6b3e1f; --acento-2: #b5733b; --tarjeta: #ffffff; --borde: #d9b48f;
-  --foco: #f0a64a; --exito: #2e7d32;
+  --foco: #f0a64a; --exito: #2e7d32; --error: #b3261e;
   --superficie-campo: #fffaf3;
   --sombra-suave: 0 8px 24px rgba(20, 12, 6, 0.08);
   --sombra-fuerte: 0 14px 30px rgba(20, 12, 6, 0.14);
@@ -16,7 +16,7 @@
   :root {
     --fondo: #1d120b; --texto: #f5e9da; --suave: #cbb49c;
     --acento: #f0a64a; --acento-2: #d79a5c; --tarjeta: #2b1b11; --borde: #664a33;
-    --superficie-campo: #140c07;
+    --superficie-campo: #140c07; --error: #ff8a80;
     --sombra-suave: 0 10px 26px rgba(0, 0, 0, 0.45);
     --sombra-fuerte: 0 16px 34px rgba(0, 0, 0, 0.6);
   }
@@ -231,6 +231,13 @@ h2 {
   border-color: var(--acento);
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--foco) 35%, transparent);
 }
+/* Errores sin JavaScript: :user-invalid solo se activa cuando la persona ya
+   escribió en el campo o intentó enviar, no al cargar la página. El mensaje
+   va en texto con un símbolo, no solo con el color del borde. */
+.campo .error { display: none; margin: 0; font-size: .9rem; font-weight: 600; color: var(--error); }
+.campo .error::before { content: "⚠ "; }
+.campo:has(:user-invalid) .error { display: block; }
+.campo input:user-invalid { border-color: var(--error); }
 .formulario .boton {
   width: 100%;
   background: linear-gradient(180deg, #358e39 0%, var(--exito) 100%);
