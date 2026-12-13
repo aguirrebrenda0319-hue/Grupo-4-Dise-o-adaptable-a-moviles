@@ -14,11 +14,23 @@
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --fondo: #19100a; --texto: #f5e9da; --suave: #cbb49c;
-    --acento: #f0a64a; --acento-2: #d79a5c; --tarjeta: #26180f; --borde: #664a33;
+    --fondo: #1d120b; --texto: #f5e9da; --suave: #cbb49c;
+    --acento: #f0a64a; --acento-2: #d79a5c; --tarjeta: #2b1b11; --borde: #664a33;
     --superficie-campo: #140c07;
     --sombra-suave: 0 10px 26px rgba(0, 0, 0, 0.45);
     --sombra-fuerte: 0 16px 34px rgba(0, 0, 0, 0.6);
+  }
+
+  body {
+    background:
+      radial-gradient(circle at 80% 25%, rgba(215, 154, 92, 0.08), transparent 45%),
+      radial-gradient(circle at 15% 75%, rgba(107, 62, 31, 0.16), transparent 50%),
+      var(--fondo);
+  }
+
+  #nosotros {
+    background: rgba(255, 246, 236, 0.025);
+    border-block: 1px solid rgba(217, 180, 143, 0.12);
   }
 }
 
@@ -120,8 +132,7 @@ img { max-width: 100%; height: auto; display: block; } /* (Ayala) */
 }
 .portada p { font-size: clamp(1rem, 2.5vw, 1.35rem); max-width: 40ch; margin: 0 0 1.35rem; color: #f6eadc; }
 .boton {
-  display: inline-flex;
-  align-items: center;
+  display: inline-block;
   min-height: 48px;
   padding: .75em 1.6em;
   border-radius: .55em;
