@@ -13,7 +13,6 @@
         media="(min-width: 601px)">
   <link rel="preload" as="image" type="image/webp" href="img/portada-cuadrada-600.webp" media="(max-width: 600px)">
   <link rel="stylesheet" href="estilos.css">
-  <script src="app.js" defer></script>
 </head>
 <body>
   <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -21,7 +20,9 @@
   <header class="cabecera">
     <div class="contenedor">
       <a class="logo" href="#">☕ Café Andino</a>
-      <button class="btn-menu" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú">☰</button>
+      <!-- (Cabezas) Menú solo con HTML y CSS: la casilla oculta guarda si el menú está abierto -->
+      <input class="menu-casilla" type="checkbox" id="menu-casilla" aria-label="Abrir o cerrar el menú" aria-controls="menu">
+      <label class="btn-menu" for="menu-casilla" aria-hidden="true">☰</label>
       <nav aria-label="Principal">
         <ul class="menu" id="menu">
           <li><a href="#productos">Menú</a></li>

@@ -70,7 +70,12 @@ img { max-width: 100%; height: auto; display: block; } /* (Ayala) */
   text-decoration: none;
   letter-spacing: -0.01em;
 }
+/* La casilla queda oculta a la vista pero sigue recibiendo el foco del teclado */
+.menu-casilla { position: absolute; opacity: 0; width: 1px; height: 1px; }
 .btn-menu {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   min-width: 48px;
   min-height: 48px;
   font-size: 1.5rem;
@@ -85,7 +90,8 @@ img { max-width: 100%; height: auto; display: block; } /* (Ayala) */
 .btn-menu:active { transform: scale(0.97); }
 .cabecera nav { flex-basis: 100%; } /* el menú abierto ocupa toda la fila */
 .menu { display: none; width: 100%; list-style: none; margin: 0; padding: 0; }
-.menu.abierto { display: block; }
+.menu-casilla:checked ~ nav .menu { display: block; } /* menú abierto sin JavaScript */
+.menu-casilla:focus-visible + .btn-menu { outline: 3px solid var(--foco); outline-offset: 3px; }
 .menu a {
   display: block;
   padding: 1rem .65rem;
@@ -253,9 +259,9 @@ h2 {
    Puntos de quiebre (mobile first: se agrega, no se quita)
    ========================================================= */
 @media (min-width: 48rem) { /* 768 px: tableta */
-  .btn-menu { display: none; }
+  .btn-menu, .menu-casilla { display: none; }
   .cabecera nav { flex-basis: auto; }
-  .menu { display: flex; width: auto; gap: .25rem; }
+  .menu, .menu-casilla:checked ~ nav .menu { display: flex; width: auto; gap: .25rem; }
   .menu a { border: 0; padding: .75rem 1rem; border-radius: .5rem; }
   .menu a:hover { padding-left: 1rem; }
   .nosotros { flex-direction: row; align-items: center; gap: 2.5rem; }
