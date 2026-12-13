@@ -91,6 +91,9 @@ img { max-width: 100%; height: auto; display: block; } /* (Ayala) */
 .cabecera nav { flex-basis: 100%; } /* el menú abierto ocupa toda la fila */
 .menu { display: none; width: 100%; list-style: none; margin: 0; padding: 0; }
 .menu-casilla:checked ~ nav .menu { display: block; } /* menú abierto sin JavaScript */
+/* Con el menú abierto la cabecera deja de ser fija: así, al tocar un enlace,
+   la lista no tapa el título de la sección elegida */
+.cabecera:has(.menu-casilla:checked) { position: relative; }
 .menu-casilla:focus-visible + .btn-menu { outline: 3px solid var(--foco); outline-offset: 3px; }
 .menu a {
   display: block;
@@ -260,6 +263,7 @@ h2 {
    ========================================================= */
 @media (min-width: 48rem) { /* 768 px: tableta */
   .btn-menu, .menu-casilla { display: none; }
+  .cabecera:has(.menu-casilla:checked) { position: sticky; } /* sin hamburguesa vuelve a ser fija */
   .cabecera nav { flex-basis: auto; }
   .menu, .menu-casilla:checked ~ nav .menu { display: flex; width: auto; gap: .25rem; }
   .menu a { border: 0; padding: .75rem 1rem; border-radius: .5rem; }
