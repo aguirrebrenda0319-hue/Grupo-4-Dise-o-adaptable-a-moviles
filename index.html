@@ -8,7 +8,10 @@
   <meta name="theme-color" content="#6b3e1f">
   <title>Café Andino · Diseño adaptable</title>
   <!-- (Aguirre) Precarga de la imagen de portada y recursos sin bloqueo -->
-  <link rel="preload" as="image" href="img/portada.jpeg">
+  <link rel="preload" as="image" type="image/webp"
+        imagesrcset="img/portada-480.webp 480w, img/portada-960.webp 960w, img/portada-1344.webp 1344w" imagesizes="100vw"
+        media="(min-width: 601px)">
+  <link rel="preload" as="image" type="image/webp" href="img/portada-cuadrada-600.webp" media="(max-width: 600px)">
   <link rel="stylesheet" href="estilos.css">
   <script src="app.js" defer></script>
 </head>
@@ -33,8 +36,11 @@
     <section class="portada" aria-label="Presentación">
       <!-- (Ayala) picture: recorte cuadrado en móvil, panorámico en pantallas grandes -->
       <picture>
-        <source media="(max-width: 600px)" srcset="img/Gemini_Generated_Image_a6mdtpa6mdtpa6md.jpeg">
-        <img src="img/portada.jpeg" alt="Taza de café de especialidad humeante sobre una mesa de madera en un entorno andino" width="1600" height="900" fetchpriority="high">
+        <source media="(max-width: 600px)" type="image/webp" srcset="img/portada-cuadrada-600.webp">
+        <source media="(max-width: 600px)" srcset="img/portada-cuadrada-600.jpg">
+        <source type="image/webp" srcset="img/portada-480.webp 480w, img/portada-960.webp 960w, img/portada-1344.webp 1344w" sizes="100vw">
+        <img src="img/portada-960.jpg" srcset="img/portada-480.jpg 480w, img/portada-960.jpg 960w, img/portada-1344.jpg 1344w" sizes="100vw"
+             alt="Taza de café de especialidad humeante sobre una mesa de madera en un entorno andino" width="1344" height="756" fetchpriority="high">
       </picture>
       <div class="contenedor texto">
         <h1>Café de altura, servido a tu medida</h1>
@@ -49,7 +55,10 @@
         <!-- (Calle) Grid auto-fit: 1, 2, 3 o 4 columnas según el espacio -->
         <div class="tarjetas">
           <article class="tarjeta">
-            <img src="img/Gemini_Generated_Image_nis9mdnis9mdnis9.jpeg" alt="Taza de espresso" width="480" height="270" loading="lazy" decoding="async">
+            <picture>
+              <source type="image/webp" srcset="img/espresso-480.webp 480w, img/espresso-960.webp 960w" sizes="(min-width: 64rem) 17rem, (min-width: 48rem) 45vw, 92vw">
+              <img src="img/espresso-480.jpg" srcset="img/espresso-480.jpg 480w, img/espresso-960.jpg 960w" sizes="(min-width: 64rem) 17rem, (min-width: 48rem) 45vw, 92vw" alt="Taza de espresso" width="480" height="270" loading="lazy" decoding="async">
+            </picture>
             <div class="cuerpo">
               <h3>Espresso</h3>
               <p>Corto, intenso y con crema dorada.</p>
@@ -57,7 +66,10 @@
             </div>
           </article>
           <article class="tarjeta">
-            <img src="img/Gemini_Generated_Image_nis9mdnis9mdnis9 (1).jpeg" alt="Taza de capuchino" width="480" height="270" loading="lazy" decoding="async">
+            <picture>
+              <source type="image/webp" srcset="img/capuchino-480.webp 480w, img/capuchino-960.webp 960w" sizes="(min-width: 64rem) 17rem, (min-width: 48rem) 45vw, 92vw">
+              <img src="img/capuchino-480.jpg" srcset="img/capuchino-480.jpg 480w, img/capuchino-960.jpg 960w" sizes="(min-width: 64rem) 17rem, (min-width: 48rem) 45vw, 92vw" alt="Taza de capuchino" width="480" height="270" loading="lazy" decoding="async">
+            </picture>
             <div class="cuerpo">
               <h3>Capuchino</h3>
               <p>Espresso con leche espumada y un toque de canela.</p>
@@ -65,7 +77,10 @@
             </div>
           </article>
           <article class="tarjeta">
-            <img src="img/Gemini_Generated_Image_nis9mdnis9mdnis9 (2).jpeg" alt="Taza de mocaccino" width="480" height="270" loading="lazy" decoding="async">
+            <picture>
+              <source type="image/webp" srcset="img/mocaccino-480.webp 480w, img/mocaccino-960.webp 960w" sizes="(min-width: 64rem) 17rem, (min-width: 48rem) 45vw, 92vw">
+              <img src="img/mocaccino-480.jpg" srcset="img/mocaccino-480.jpg 480w, img/mocaccino-960.jpg 960w" sizes="(min-width: 64rem) 17rem, (min-width: 48rem) 45vw, 92vw" alt="Taza de mocaccino" width="480" height="270" loading="lazy" decoding="async">
+            </picture>
             <div class="cuerpo">
               <h3>Mocaccino</h3>
               <p>Café, chocolate amargo de la costa y leche.</p>
@@ -73,7 +88,10 @@
             </div>
           </article>
           <article class="tarjeta">
-            <img src="img/Gemini_Generated_Image_74acun74acun74ac.jpeg" alt="Taza de té de hierbas" width="480" height="270" loading="lazy" decoding="async">
+            <picture>
+              <source type="image/webp" srcset="img/aromatica-480.webp 480w, img/aromatica-960.webp 960w" sizes="(min-width: 64rem) 17rem, (min-width: 48rem) 45vw, 92vw">
+              <img src="img/aromatica-480.jpg" srcset="img/aromatica-480.jpg 480w, img/aromatica-960.jpg 960w" sizes="(min-width: 64rem) 17rem, (min-width: 48rem) 45vw, 92vw" alt="Taza de té de hierbas" width="480" height="270" loading="lazy" decoding="async">
+            </picture>
             <div class="cuerpo">
               <h3>Aromática</h3>
               <p>Cedrón, menta y hierbaluisa de la huerta.</p>
@@ -91,7 +109,11 @@
           <p>Somos una cafetería de barrio que trabaja directamente con productores de
              Loja y Zamora. Cada taza se prepara al momento y con agua filtrada.</p>
         </div>
-        <img src="img/Gemini_Generated_Image_l1gqpml1gqpml1gq.jpeg" alt="Barra de la cafetería con una taza de café" width="960" height="540" loading="lazy" decoding="async">
+        <picture>
+          <source type="image/webp" srcset="img/nosotros-480.webp 480w, img/nosotros-960.webp 960w" sizes="(min-width: 48rem) 45vw, 92vw">
+          <img src="img/nosotros-480.jpg" srcset="img/nosotros-480.jpg 480w, img/nosotros-960.jpg 960w" sizes="(min-width: 48rem) 45vw, 92vw"
+               alt="Taza de café sobre la barra de madera de la cafetería, con montañas al fondo" width="960" height="540" loading="lazy" decoding="async">
+        </picture>
       </div>
     </section>
 

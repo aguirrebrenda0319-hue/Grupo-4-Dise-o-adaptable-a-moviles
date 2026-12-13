@@ -20,18 +20,6 @@
     --sombra-suave: 0 10px 26px rgba(0, 0, 0, 0.45);
     --sombra-fuerte: 0 16px 34px rgba(0, 0, 0, 0.6);
   }
-
-  body {
-    background:
-      radial-gradient(circle at 80% 25%, rgba(215, 154, 92, 0.08), transparent 45%),
-      radial-gradient(circle at 15% 75%, rgba(107, 62, 31, 0.16), transparent 50%),
-      var(--fondo);
-  }
-
-  #nosotros {
-    background: rgba(255, 246, 236, 0.025);
-    border-block: 1px solid rgba(217, 180, 143, 0.12);
-  }
 }
 
 * { box-sizing: border-box; }
@@ -175,7 +163,7 @@ h2 {
   box-shadow: var(--sombra-fuerte);
   border-color: var(--acento-2);
 }
-.tarjeta img { aspect-ratio: 16 / 9; object-fit: cover; transition: transform .35s ease; }
+.tarjeta img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; transition: transform .35s ease; }
 .tarjeta:hover img { transform: scale(1.03); }
 .tarjeta .cuerpo { flex: 1; display: flex; flex-direction: column; padding: 1.1rem; }
 .tarjeta h3 { margin: 0 0 .35rem; }
@@ -193,6 +181,7 @@ h2 {
 .nosotros > * { flex: 1; min-width: 0; } /* evita que la imagen desborde */
 .nosotros p { max-width: 65ch; color: var(--suave); }
 .nosotros img {
+  width: 100%;
   border-radius: .85rem;
   border: 1px solid var(--borde);
   box-shadow: var(--sombra-suave);
@@ -276,6 +265,21 @@ h2 {
 }
 @media (min-width: 64rem) { /* 1024 px: escritorio */
   section { padding-block: 4.5rem; }
+}
+
+/* Fondo del modo oscuro (Buñay). Va al final para que no lo anule la regla base de body */
+@media (prefers-color-scheme: dark) {
+  body {
+    background:
+      radial-gradient(circle at 80% 25%, rgba(215, 154, 92, 0.08), transparent 45%),
+      radial-gradient(circle at 15% 75%, rgba(107, 62, 31, 0.16), transparent 50%),
+      var(--fondo);
+  }
+
+  #nosotros {
+    background: rgba(255, 246, 236, 0.025);
+    border-block: 1px solid rgba(217, 180, 143, 0.12);
+  }
 }
 
 /* --- Movimiento reducido (Campo) --- */
