@@ -206,6 +206,8 @@ h2 {
   padding: 1.4rem;
   box-shadow: var(--sombra-suave);
 }
+.aviso { margin: 0 0 1rem; color: var(--suave); }
+.obligatorio { color: var(--acento); font-weight: 700; }
 .campo { display: flex; flex-direction: column; gap: .4rem; }
 .campo label { font-weight: 600; font-size: .95rem; letter-spacing: 0.01em; }
 .campo input, .campo select, .campo textarea {
